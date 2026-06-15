@@ -11,7 +11,7 @@ const COMIC_PANELS = [
   {
     title: 'THE BASELINE FORMULATION',
     caption: 'Narayana Junior College, Kondapur',
-    text: 'Completed Intermediate education at Narayana Junior College, Kondapur (Basara Kadambari Branch) in 2024, forging the core mathematical baseline, problem-solving skills, and analytical logic necessary for computer engineering.',
+    text: 'To swing between complex algorithms, one needs an unbreakable foundation. At Narayana Junior College, Kondapur (Basara Kadambari Branch), Hariteja formulated his mathematical constants and physics vectors. Forging deep logical reflexes and analytical sensors, he completed his Intermediate training in 2024, fully armed to decode the digital grid!',
     date: '2022 - 2024',
     badge: 'FOUNDATION'
   },
