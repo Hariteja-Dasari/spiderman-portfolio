@@ -34,49 +34,35 @@ export default function Contact({ isMuted }) {
       } catch (err) {}
     }
 
-    // POST data to FormSubmit
-    fetch('https://formsubmit.co/ajax/dasarihariteja07@gmail.com', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      },
-      body: JSON.stringify({
-        name: formState.name,
-        email: formState.email,
-        message: formState.message
-      })
-    })
-    .then((response) => {
+    // Open visitor's email client pre-filled with the Spider-Signal message
+    const subject = encodeURIComponent(`Spider-Signal from ${formState.name}`);
+    const body = encodeURIComponent(
+      `Codename: ${formState.name}\nReturn Envelope: ${formState.email}\n\nMessage:\n${formState.message}`
+    );
+    window.location.href = `mailto:dasarihariteja07@gmail.com?subject=${subject}&body=${body}`;
+
+    setTimeout(() => {
       setIsSubmitting(false);
-      if (response.ok) {
-        setProjected(true);
-        
-        // Play project signal explosion sound
-        if (!isMuted) {
-          try {
-            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(100, audioCtx.currentTime);
-            osc.frequency.exponentialRampToValueAtTime(40, audioCtx.currentTime + 0.5);
-            gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.5);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start();
-            osc.stop(audioCtx.currentTime + 0.5);
-          } catch (err) {}
-        }
-      } else {
-        alert("Failed to project signal. Please try again or email directly.");
+      setProjected(true);
+
+      // Play project signal explosion sound
+      if (!isMuted) {
+        try {
+          const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(100, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(40, audioCtx.currentTime + 0.5);
+          gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.5);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.5);
+        } catch (err) {}
       }
-    })
-    .catch((error) => {
-      setIsSubmitting(false);
-      alert("Failed to project signal due to network error. Please try again or email directly.");
-    });
+    }, 1200);
   };
 
   const handleReset = () => {
